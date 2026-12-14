@@ -286,6 +286,10 @@ bool Curl_uint32_spbset_next(struct uint32_spbset *bset, uint32_t last,
   struct uint32_spbset_chunk *chunk;
   uint32_t last_offset;
 
+  if(last == UINT32_MAX) {
+    *pnext = UINT32_MAX;
+    return FALSE;
+  }
   ++last; /* look for the next higher number */
   last_offset = (last & ~CURL_UINT32_SPBSET_CH_MASK);
 

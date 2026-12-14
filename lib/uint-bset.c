@@ -161,6 +161,10 @@ bool Curl_uint32_bset_next(struct uint32_bset *bset, uint32_t last,
   uint32_t islot;
   uint64_t x;
 
+  if(last == UINT32_MAX) {
+    *pnext = UINT32_MAX; /* a value we cannot store */
+    return FALSE;
+  }
   ++last; /* look for number one higher than last */
   islot = last / 64; /* the slot this would be in */
   if(islot < bset->nslots) {

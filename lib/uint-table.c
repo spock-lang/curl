@@ -202,7 +202,8 @@ bool Curl_uint32_tbl_next(struct uint32_tbl *tbl, uint32_t last_key,
 {
   if(!pkey || !pentry)
     return FALSE;
-  if(uint32_tbl_next_at(tbl, last_key + 1, pkey, pentry))
+  if(last_key != UINT32_MAX &&
+     uint32_tbl_next_at(tbl, last_key + 1, pkey, pentry))
     return TRUE;
   *pkey = UINT32_MAX;  /* always invalid */
   *pentry = NULL;
